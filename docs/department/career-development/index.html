@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Craft an unforgettable professional brand, resume, and corporate presence." />
+    <title>Career Development | K Stone Consultant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+:root {
+  --bg: #f3f9f6;
+  --surface: #ffffff;
+  --primary: #2563eb;
+  --secondary: #1e40af;
+  --border-mint: #d2eddb;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text-dark);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+.container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.container-narrow {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+@media (min-width: 640px) {
+  .container, .container-narrow { padding: 0 1.5rem; }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+}
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(210, 237, 219, 0.85);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04);
+  padding: 0.75rem 0;
+}
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.brand-icon { width: 2.25rem; height: 2.25rem; flex-shrink: 0; }
+.brand-text { font-size: 1.125rem; font-weight: 700; color: #0f172a; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+.nav-links a:hover { color: #2563eb; }
+.mobile-toggle {
+  display: inline-flex;
+  background: transparent;
+  border: 0;
+  color: #334155;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(243, 249, 246, 0.98);
+  border-top: 1px solid var(--border-mint);
+  padding: 1.5rem;
+  font-weight: 600;
+  color: #334155;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1);
+}
+.mobile-menu.open { display: flex; }
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+  .mobile-toggle, .mobile-menu { display: none !important; }
+}
+
+/* Tactile Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+  background-image: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 1px solid #1d4ed8;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 14px rgba(37,99,235,0.32), inset 0 1px 1px rgba(255,255,255,0.35);
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-image: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  box-shadow: 0 8px 22px rgba(37,99,235,0.45);
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+}
+.btn-sm { padding: 0.5rem 1.25rem; font-size: 0.85rem; }
+.btn-xs { padding: 0.45rem 1.1rem; font-size: 0.75rem; }
+.btn-full { width: 100%; }
+
+/* Accent tokens */
+.accent-emerald { --badge-bg: #ecfdf5; --badge-fg: #065f46; --badge-bd: #a7f3d0; --icon-bg: #ecfdf5; --icon-fg: #059669; }
+.accent-blue    { --badge-bg: #eff6ff; --badge-fg: #1e40af; --badge-bd: #bfdbfe; --icon-bg: #eff6ff; --icon-fg: #2563eb; }
+.accent-purple  { --badge-bg: #faf5ff; --badge-fg: #6b21a8; --badge-bd: #e9d5ff; --icon-bg: #faf5ff; --icon-fg: #9333ea; }
+.accent-amber   { --badge-bg: #fffbeb; --badge-fg: #92400e; --badge-bd: #fde68a; --icon-bg: #fffbeb; --icon-fg: #d97706; }
+
+.dept-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1px solid var(--badge-bd);
+}
+.dept-icon-box {
+  width: 2.75rem; height: 2.75rem;
+  border-radius: 0.75rem;
+  background: var(--icon-bg);
+  color: var(--icon-fg);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+/* Hero */
+.hero-section {
+  padding: 6.5rem 0 3.5rem;
+  background: linear-gradient(180deg, #eaf6ef 0%, #f3f9f6 50%, #ebf6f0 100%);
+}
+@media (min-width: 768px) { .hero-section { padding: 8.5rem 0 5rem; } }
+.hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: 7fr 5fr; gap: 3rem; }
+}
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #1d4ed8;
+  margin-bottom: 0.75rem;
+}
+.hero-title {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+}
+.text-blue { color: #2563eb; }
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 32rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-mint);
+}
+.metric-val { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+@media (min-width: 640px) { .metric-val { font-size: 1.875rem; } }
+.metric-lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem; }
+
+/* Roadmap Card */
+.roadmap-card {
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+}
+.roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.batch-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  white-space: nowrap;
+}
+.roadmap-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.roadmap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 1rem;
+  background: #f7fbf8;
+  border: 1px solid #dcefe2;
+  transition: all 0.15s ease;
+}
+.roadmap-item:hover {
+  background: rgba(239, 246, 255, 0.7);
+  border-color: #93c5fd;
+}
+.roadmap-num {
+  width: 1.75rem; height: 1.75rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  font-size: 0.75rem; font-weight: 700; color: #334155;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.roadmap-footer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hiring-strip {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-mint);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.company-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+/* Sections */
+.section-programs {
+  padding: 4.5rem 0;
+  background: rgba(235, 246, 240, 0.6);
+  border-top: 1px solid var(--border-mint);
+  border-bottom: 1px solid var(--border-mint);
+}
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.section-lead {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 40rem;
+}
+.cards-grid-4 {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) { .cards-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .cards-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+.course-card {
+  background: #ffffff;
+  padding: 1.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-mint);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+}
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: #93c5fd;
+  box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.09);
+}
+.course-card:hover .dept-icon-box { transform: scale(1.1); }
+.course-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; color: #0f172a; }
+.course-card:hover h3 { color: #2563eb; }
+.course-card-footer {
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #eaf6ef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+/* Success Stories & Marquee */
+.section-stories { padding: 4.5rem 0; background: #f3f9f6; overflow: hidden; }
+.filter-tabs { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 2rem; }
+.filter-tab {
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid var(--border-mint);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-tab:hover { border-color: #93c5fd; color: #0f172a; transform: translateY(-1px); }
+.filter-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+.marquee-mask {
+  margin-top: 2rem;
+  overflow: hidden;
+  padding: 1rem 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  margin-bottom: 1.5rem;
+}
+.marquee-left { animation: queueLeft 42s linear infinite; }
+.marquee-right { animation: queueRight 42s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes queueLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes queueRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+.story-card {
+  width: 280px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-right: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+@media (min-width: 640px) { .story-card { width: 370px; } }
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: #6ee7b7;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08);
+}
+.story-quote {
+  color: #2b4c3e;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 1rem 0 1.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eaf6ef;
+}
+.avatar {
+  width: 2.75rem; height: 2.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #d1fae5, #ccfbf1);
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.875rem; flex-shrink: 0;
+}
+
+/* About & FAQ */
+.section-faq {
+  padding: 4.5rem 0;
+  background: rgba(235, 246, 240, 0.6);
+  border-top: 1px solid var(--border-mint);
+}
+.faq-grid { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 1024px) { .faq-grid { grid-template-columns: 5fr 7fr; gap: 3rem; } }
+.track-box {
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+.faq-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+  cursor: pointer;
+}
+.faq-btn:hover { background: #f8fafc; }
+.faq-answer {
+  display: none;
+  padding: 0 1.5rem 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.faq-item.open .faq-answer { display: block; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); color: #2563eb; }
+.faq-chevron { transition: transform 0.2s ease; color: #64748b; flex-shrink: 0; }
+
+/* Department Detail Page */
+.dept-page {
+  padding: 6.5rem 0 4.5rem;
+  min-height: 85vh;
+  background: linear-gradient(180deg, #eaf6ef 0%, #f3f9f6 50%, #ebf6f0 100%);
+}
+.dept-hero-card {
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05);
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) { .dept-hero-card { padding: 3rem; } }
+.chips-grid { display: grid; gap: 1rem; margin: 2rem 0; }
+@media (min-width: 640px) { .chips-grid { grid-template-columns: repeat(3, 1fr); } }
+.chip-card {
+  background: #f4faf6;
+  border: 1px solid var(--border-mint);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.chip-icon {
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  color: #2563eb;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.curriculum-grid { display: grid; gap: 2rem; margin-bottom: 3.5rem; }
+@media (min-width: 1024px) { .curriculum-grid { grid-template-columns: 2fr 1fr; } }
+.modules-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .modules-grid { grid-template-columns: repeat(2, 1fr); } }
+.module-card {
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+.other-depts-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .other-depts-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid #cde8d6;
+  background: #e6f4ec;
+  padding: 3.5rem 0 2rem;
+}
+.footer-grid { display: grid; gap: 2.5rem; margin-bottom: 2.5rem; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid #cee8d7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(8px);
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: #ffffff;
+  border: 1px solid var(--border-mint);
+  border-radius: 1.5rem;
+  max-width: 34rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+}
+.modal-close {
+  position: absolute;
+  top: 1.25rem; right: 1.25rem;
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 0;
+  color: #64748b;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.modal-close:hover { background: #e2e8f0; color: #0f172a; }
+</style>
+  </head>
+  <body>
+    
+    <nav id="site-navbar" class="navbar">
+      <div class="container nav-inner">
+        <a href="../../index.html#home" class="brand-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="brand-icon" aria-hidden="true">
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#2563EB" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M21 18V46M21 32L37 18M27.5 26.5L42 46" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="20" r="4" fill="#3B82F6"/>
+</svg>
+          <span class="brand-text">K Stone Consultant</span>
+        </a>
+        <div class="nav-links">
+          <a href="../../index.html#home">Home</a>
+          <a href="../../index.html#programs">Courses</a>
+          <a href="../../index.html#stories">Placements</a>
+          <a href="../../index.html#faq">About &amp; FAQ</a>
+          <a href="https://forms.gle/mTWPpPFuYKGcBFZR8" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+            Book Consultation
+          </a>
+        </div>
+        <button type="button" id="mobile-menu-btn" class="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="mobile-menu">
+        <a href="../../index.html#home" class="mobile-nav-link">Home</a>
+        <a href="../../index.html#programs" class="mobile-nav-link">Courses</a>
+        <a href="../../index.html#stories" class="mobile-nav-link">Placements</a>
+        <a href="../../index.html#faq" class="mobile-nav-link">About &amp; FAQ</a>
+        <a href="https://forms.gle/mTWPpPFuYKGcBFZR8" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+          Book Consultation
+        </a>
+      </div>
+    </nav>
+    
+    
+    <main class="dept-page">
+      <div class="container-narrow">
+        <a href="../../index.html#programs" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.875rem;font-weight:600;color:#475569;margin-bottom:1.75rem;">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg> Back to Courses Offered
+        </a>
+
+        <div class="dept-hero-card accent-purple">
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+            <span class="dept-badge">Department 3</span>
+            <div class="dept-icon-box"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M10 4h4v2h-4V4zm10 2h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg></div>
+          </div>
+
+          <h1 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:800;letter-spacing:-0.025em;margin-bottom:0.9rem;">
+            Career Development
+          </h1>
+          <p style="font-size:1.1rem;font-weight:600;color:#1d4ed8;margin-bottom:1rem;">
+            Craft an unforgettable professional brand, resume, and corporate presence.
+          </p>
+          <p style="color:var(--text-muted);font-size:0.98rem;line-height:1.7;max-width:48rem;">
+            Strong technical skills need strong positioning. This program transforms how recruiters perceive you—from writing ATS-friendly resumes and optimizing your LinkedIn profile to communicating with executive clarity and confidence.
+          </p>
+
+          <div class="chips-grid">
+            <div class="chip-card">
+              <div class="chip-icon"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></div>
+              <div>
+                <span style="font-size:0.68rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;display:block;">Duration</span>
+                <span style="font-size:0.9rem;font-weight:700;">6 Weeks</span>
+              </div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg></div>
+              <div>
+                <span style="font-size:0.68rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;display:block;">Format</span>
+                <span style="font-size:0.9rem;font-weight:700;">Live Online</span>
+              </div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></div>
+              <div>
+                <span style="font-size:0.68rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;display:block;">Ideal For</span>
+                <span style="font-size:0.9rem;font-weight:700;">Fresh Graduates &amp; Early-Career Professionals</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <button type="button" onclick="showPendingNotice()" class="btn-primary">Register Now <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></button>
+            <a href="https://forms.gle/mTWPpPFuYKGcBFZR8" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              Book a Consultation
+            </a>
+          </div>
+
+          <div id="pending-notice" style="display:none;margin-top:1.25rem;padding:1rem;border-radius:1rem;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.875rem;color:#334155;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <span>The dedicated Google Form link for <strong>Career Development</strong> will be attached here soon. You can still submit your interest via our general consultation form right now.</span>
+            <a href="https://forms.gle/mTWPpPFuYKGcBFZR8" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;display:inline-flex;align-items:center;gap:0.35rem;">
+              Open Form <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="curriculum-grid">
+          <div>
+            <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:1.25rem;">What You Will <span class="text-blue">Learn</span></h2>
+            <div class="modules-grid">
+        <div class="module-card">
+          <div style="width:2rem;height:2rem;border-radius:9999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            01
+          </div>
+          <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">ATS-Optimized Resume Building</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.6;">Structuring achievements, action verbs, project impact metrics, and tailoring resumes to job descriptions.</p>
+        </div>
+        
+        <div class="module-card">
+          <div style="width:2rem;height:2rem;border-radius:9999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            02
+          </div>
+          <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">LinkedIn &amp; Personal Branding</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.6;">Headline optimization, recruiter keyword positioning, portfolio showcases, and professional networking outreach.</p>
+        </div>
+        
+        <div class="module-card">
+          <div style="width:2rem;height:2rem;border-radius:9999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            03
+          </div>
+          <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">Corporate Communication Skills</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.6;">Articulate speaking, active listening, professional email writing, and confident presentation skills.</p>
+        </div>
+        
+        <div class="module-card">
+          <div style="width:2rem;height:2rem;border-radius:9999px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            04
+          </div>
+          <h3 style="font-weight:700;font-size:1.05rem;margin-bottom:0.5rem;">Personality Development &amp; Etiquette</h3>
+          <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.6;">Body language, growth mindset, time management, and transitioning smoothly into corporate culture.</p>
+        </div>
+        </div>
+          </div>
+
+          <div>
+            <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:1.25rem;">Program <span class="text-blue">Outcomes</span></h2>
+            <div style="background:#ffffff;border:1px solid var(--border-mint);border-radius:1rem;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+              <div style="display:flex;align-items:flex-start;gap:0.75rem;"><span style="color:#059669;margin-top:0.15rem;flex-shrink:0;"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span><p style="font-size:0.875rem;color:#334155;font-weight:500;line-height:1.55;">1-on-1 reviewed, recruiter-ready resume and LinkedIn profile</p></div><div style="display:flex;align-items:flex-start;gap:0.75rem;"><span style="color:#059669;margin-top:0.15rem;flex-shrink:0;"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span><p style="font-size:0.875rem;color:#334155;font-weight:500;line-height:1.55;">Clearer, more persuasive storytelling about your background</p></div><div style="display:flex;align-items:flex-start;gap:0.75rem;"><span style="color:#059669;margin-top:0.15rem;flex-shrink:0;"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span><p style="font-size:0.875rem;color:#334155;font-weight:500;line-height:1.55;">Stronger confidence in workplace and networking interactions</p></div>
+              <div style="padding-top:1rem;border-top:1px solid #eaf6ef;">
+                <button type="button" onclick="showPendingNotice()" class="btn-primary btn-sm btn-full">Register for Department 3 <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:1.25rem;font-weight:800;margin-bottom:1.25rem;">Explore Other Departments</h2>
+          <div class="other-depts-grid">
+        <a href="../placement-training/index.html" class="course-card accent-emerald" style="padding:1.5rem;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+              <span class="dept-badge">Department 1</span>
+              <span style="color:var(--icon-fg);"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg></span>
+            </div>
+            <h3 style="font-size:1rem;">Placement Training</h3>
+            <p style="color:var(--text-muted);font-size:0.78rem;line-height:1.5;margin-bottom:1rem;">Aptitude, reasoning, company-specific tests.</p>
+          </div>
+          <span style="font-size:0.78rem;font-weight:600;color:#2563eb;display:inline-flex;align-items:center;gap:0.4rem;">
+            View Department <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </span>
+        </a>
+        
+        <a href="../technical-training/index.html" class="course-card accent-blue" style="padding:1.5rem;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+              <span class="dept-badge">Department 2</span>
+              <span style="color:var(--icon-fg);"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></span>
+            </div>
+            <h3 style="font-size:1rem;">Technical Training</h3>
+            <p style="color:var(--text-muted);font-size:0.78rem;line-height:1.5;margin-bottom:1rem;">Python, Java, SQL, AI/ML, Data Science, Web Development.</p>
+          </div>
+          <span style="font-size:0.78rem;font-weight:600;color:#2563eb;display:inline-flex;align-items:center;gap:0.4rem;">
+            View Department <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </span>
+        </a>
+        
+        <a href="../interview-preparation/index.html" class="course-card accent-amber" style="padding:1.5rem;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+              <span class="dept-badge">Department 4</span>
+              <span style="color:var(--icon-fg);"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></span>
+            </div>
+            <h3 style="font-size:1rem;">Interview Preparation Courses</h3>
+            <p style="color:var(--text-muted);font-size:0.78rem;line-height:1.5;margin-bottom:1rem;">HR interviews, technical interviews, GD, and mock interviews.</p>
+          </div>
+          <span style="font-size:0.78rem;font-weight:600;color:#2563eb;display:inline-flex;align-items:center;gap:0.4rem;">
+            View Department <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </span>
+        </a>
+        </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      function showPendingNotice() {
+        const el = document.getElementById('pending-notice');
+        if (el) el.style.display = 'flex';
+      }
+    </script>
+    
+    
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="../../index.html#home" class="brand-link" style="margin-bottom:1rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="brand-icon" aria-hidden="true">
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#2563EB" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M21 18V46M21 32L37 18M27.5 26.5L42 46" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="44" cy="20" r="4" fill="#3B82F6"/>
+</svg>
+              <span class="brand-text">K Stone Consultant</span>
+            </a>
+            <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.65;max-width:24rem;margin:0.75rem 0 1.5rem;">
+              Practical placement coaching and technical mentorship for fresh graduates and working professionals preparing for competitive corporate interviews.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a href="https://forms.gle/mTWPpPFuYKGcBFZR8" target="_blank" rel="noopener noreferrer" class="btn-primary btn-xs">
+                Book Consultation <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12" aria-hidden="true"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=admin@kstoneconsultancy.com&amp;su=Consultation%20Inquiry%20-%20K%20Stone%20Consultant" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-xs">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg> Email Us
+              </a>
+              <a href="https://www.linkedin.com/company/kstoneconsulting/" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-xs" aria-label="K Stone Consultant on LinkedIn">
+                <span style="color:#0A66C2;display:inline-flex;"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:1.1rem;">Quick Links</h4>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.75rem;font-size:0.875rem;color:var(--text-muted);font-weight:500;">
+              <li><a href="../../index.html#home">Home</a></li>
+              <li><a href="../../index.html#programs">Courses Offered</a></li>
+              <li><a href="../../index.html#stories">Success Stories</a></li>
+              <li><a href="../../index.html#faq">About &amp; FAQ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:1.1rem;">Contact &amp; Support</h4>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.9rem;font-size:0.875rem;color:var(--text-muted);font-weight:500;">
+              <li style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="color:#2563eb;display:inline-flex;"><svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg></span>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=admin@kstoneconsultancy.com&amp;su=Consultation%20Inquiry%20-%20K%20Stone%20Consultant" target="_blank" rel="noopener noreferrer" style="word-break:break-all;">admin@kstoneconsultancy.com</a>
+              </li>
+              <li style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="color:#2563eb;display:inline-flex;"><svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg></span>
+                <a href="tel:7077287767">7077287767</a>
+              </li>
+              <li style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="color:#2563eb;display:inline-flex;"><svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z" clip-rule="evenodd"/></svg></span>
+                <span>Live Online Mentoring</span>
+              </li>
+              <li style="display:flex;align-items:center;gap:0.65rem;">
+                <span style="color:#2563eb;display:inline-flex;"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></span>
+                <span>Mon – Sat, 9:00 AM – 7:00 PM IST</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 K Stone Consultant. All rights reserved. <span style="opacity:0.75;">(Served by Pure Python K2)</span></p>
+          <div style="display:flex;gap:1.5rem;">
+            <button type="button" onclick="openLegalModal('privacy')" style="background:none;border:0;color:inherit;font-weight:600;cursor:pointer;">Privacy Policy</button>
+            <button type="button" onclick="openLegalModal('terms')" style="background:none;border:0;color:inherit;font-weight:600;cursor:pointer;">Terms of Service</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Legal Document Modal -->
+    <div id="legal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+      <div class="modal-box" style="max-width:42rem;" onclick="event.stopPropagation()">
+        <button type="button" class="modal-close" onclick="closeLegalModal()" aria-label="Close legal dialog"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+        <div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.25rem;padding-right:2.5rem;">
+          <div style="width:3rem;height:3rem;border-radius:1rem;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944z" clip-rule="evenodd"/></svg>
+          </div>
+          <div>
+            <span id="legal-updated" style="display:inline-block;font-size:0.7rem;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;padding:0.15rem 0.6rem;border-radius:9999px;margin-bottom:0.35rem;"></span>
+            <h3 id="legal-modal-title" style="font-size:1.35rem;font-weight:800;"></h3>
+            <p id="legal-subtitle" style="font-size:0.85rem;color:var(--text-muted);margin-top:0.2rem;"></p>
+          </div>
+        </div>
+        <div id="legal-sections" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+        <div style="padding-top:1rem;margin-top:1.25rem;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;">
+          <button type="button" id="legal-switch-btn" style="background:none;border:0;color:#2563eb;font-size:0.78rem;font-weight:600;cursor:pointer;"></button>
+          <button type="button" onclick="closeLegalModal()" class="btn-secondary btn-xs">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const LEGAL_DOCS = {"privacy": {"title": "Privacy Policy", "subtitle": "How K Stone Consultant collects, uses, and protects your information", "last_updated": "December 2026", "sections": [{"heading": "1. Information We Collect", "body": "When you book a consultation through our consultation form or contact us directly, we may collect personal details you voluntarily provide\u2014such as your full name, email address, phone number, educational background, career experience, and training interests."}, {"heading": "2. How We Use Your Information", "body": "We use your details solely to schedule career consultations, recommend relevant tracks across Placement Training, Technical Training, Career Development, and Interview Preparation Courses, and respond to your inquiries."}, {"heading": "3. Candidate Success Stories", "body": "Placement stories and testimonials displayed on our website highlight real candidate milestones. If you are a featured candidate and wish to update or remove your testimonial, please reach out and we will honor your request promptly."}, {"heading": "4. Data Protection & Third-Party Links", "body": "We do not sell, rent, or trade your personal information. Consultation bookings are submitted via Google Forms, which is also subject to Google\u2019s privacy practices. We restrict access to your contact details strictly to authorized team members."}, {"heading": "5. Your Rights & Contact", "body": "You may request access to, correction of, or deletion of your personal information at any time by emailing us at admin@kstoneconsultancy.com."}]}, "terms": {"title": "Terms of Service", "subtitle": "Guidelines for using K Stone Consultant services and website", "last_updated": "December 2026", "sections": [{"heading": "1. Acceptance of Terms", "body": "By accessing the K Stone Consultant website, booking a consultation, or participating in any of our coaching programs, you agree to comply with these Terms of Service."}, {"heading": "2. Coaching & Training Programs", "body": "K Stone Consultant offers structured training and career mentorship across Placement Training, Technical Training, Career Development, and Interview Preparation Courses. Curriculum topics, schedules, and session formats may be updated from time to time to match industry standards."}, {"heading": "3. Career Outcomes", "body": "Our coaching, technical workshops, and mock interviews are designed to improve your readiness and confidence for corporate recruitment. Final hiring decisions rest solely with prospective employers, and specific job offers or salary packages are not guaranteed."}, {"heading": "4. Intellectual Property", "body": "All website content, training materials, study guides, and branding belong to K Stone Consultant. Enrolled candidates may use provided materials for personal learning only and may not copy, resell, or redistribute them without prior written permission."}, {"heading": "5. User Conduct", "body": "You agree to provide accurate details when booking consultations and to maintain professional, respectful conduct during one-on-one coaching, group discussions, and mock interview sessions."}, {"heading": "6. Contact Information", "body": "If you have questions about these Terms of Service, please contact us at admin@kstoneconsultancy.com."}]}};
+      let currentLegalKey = null;
+
+      function openLegalModal(key) {
+        const doc = LEGAL_DOCS[key];
+        if (!doc) return;
+        currentLegalKey = key;
+        document.getElementById('legal-updated').textContent = 'Updated ' + doc.last_updated;
+        document.getElementById('legal-modal-title').textContent = doc.title;
+        document.getElementById('legal-subtitle').textContent = doc.subtitle;
+        const container = document.getElementById('legal-sections');
+        container.innerHTML = '';
+        doc.sections.forEach((sec) => {
+          const card = document.createElement('div');
+          card.style.cssText = 'background:#f8fcf9;border:1px solid #dcefe2;border-radius:1rem;padding:1rem;';
+          const h4 = document.createElement('h4');
+          h4.style.cssText = 'font-weight:700;font-size:0.95rem;margin-bottom:0.35rem;color:#0f172a;';
+          h4.textContent = sec.heading;
+          const p = document.createElement('p');
+          p.style.cssText = 'font-size:0.85rem;line-height:1.6;color:#475569;';
+          p.textContent = sec.body;
+          card.appendChild(h4);
+          card.appendChild(p);
+          container.appendChild(card);
+        });
+        const switchBtn = document.getElementById('legal-switch-btn');
+        switchBtn.textContent = key === 'privacy' ? 'Read Terms of Service →' : 'Read Privacy Policy →';
+        switchBtn.onclick = () => openLegalModal(key === 'privacy' ? 'terms' : 'privacy');
+        document.getElementById('legal-modal').classList.add('open');
+      }
+
+      function closeLegalModal() {
+        document.getElementById('legal-modal').classList.remove('open');
+        currentLegalKey = null;
+      }
+      document.getElementById('legal-modal').addEventListener('click', closeLegalModal);
+
+      // Navbar scroll & mobile menu
+      const navbar = document.getElementById('site-navbar');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) navbar.classList.add('scrolled');
+        else if (!mobileMenu.classList.contains('open')) navbar.classList.remove('scrolled');
+      });
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        if (mobileMenu.classList.contains('open')) navbar.classList.add('scrolled');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((el) => {
+        el.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLegalModal();
+          if (typeof closeStoryModal === 'function') closeStoryModal();
+        }
+      });
+    </script>
+    
+  </body>
+</html>
